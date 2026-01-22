@@ -30,11 +30,10 @@ public class ProfileController {
         String userEmail = authentication.getName();
         MemberDTO loginMember = memberService.findByMemberEmail(userEmail);
 
-        // ✨ [제거] 네비게이션 바에 필요한 로그인 정보는 layout.html에서 처리하므로 삭제
         // model.addAttribute("isLogin", true);
         // model.addAttribute("userName", loginMember.getMemberName());
 
-        // ✅ [유지] 페이지 자체에서 필요한 loginMember 객체는 그대로 전달
+        // 페이지 자체에서 필요한 loginMember 객체는 그대로 전달
         model.addAttribute("loginMember", loginMember);
 
         // 기존 비즈니스 로직
